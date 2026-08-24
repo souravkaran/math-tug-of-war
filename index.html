@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tug of War</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header>
+      <h1>🎮 Math Tug of War</h1>
+      <p>Compete, calculate, and pull the rope!</p>
+    </header>
+
+    <section class="settings card">
+      <div class="row">
+        <label>Player 1 <input id="playerOneName" type="text" maxlength="20" placeholder="Player 1" /></label>
+        <label>Player 2 <input id="playerTwoName" type="text" maxlength="20" placeholder="Player 2" /></label>
+      </div>
+      <div class="row">
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Operation
+          <select id="operation">
+            <option value="all">All</option>
+            <option value="add">Addition</option>
+            <option value="subtract">Subtraction</option>
+            <option value="multiply">Multiplication</option>
+            <option value="divide">Division</option>
+          </select>
+        </label>
+        <label>Theme
+          <select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+      <div class="row controls">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn" disabled>Pause</button>
+        <button id="resumeBtn" disabled>Resume</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section class="status card">
+      <div id="timer">Time: 10</div>
+      <div id="question">Press Start to begin.</div>
+      <div id="announcement" aria-live="polite"></div>
+    </section>
+
+    <section class="arena card">
+      <div class="labels">
+        <span id="labelOne">Player 1</span>
+        <span id="labelTwo">Player 2</span>
+      </div>
+      <div class="track">
+        <div class="center-line"></div>
+        <div class="rope" id="rope"></div>
+      </div>
+      <div class="answers">
+        <form id="formOne">
+          <label for="answerOne">Player 1 Answer</label>
+          <input id="answerOne" type="number" step="any" autocomplete="off" required />
+          <button type="submit">Submit</button>
+        </form>
+        <form id="formTwo">
+          <label for="answerTwo">Player 2 Answer</label>
+          <input id="answerTwo" type="number" step="any" autocomplete="off" required />
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="scoreboard card">
+      <h2>🏆 Scoreboard</h2>
+      <div id="score"></div>
+      <h3>Recent Winners</h3>
+      <ul id="winners"></ul>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
